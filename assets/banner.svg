@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 360">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#30363d" stroke-width="0.4"/>
+    </pattern>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="840" height="360" rx="16" fill="#0d1117"/>
+  <rect width="840" height="360" rx="16" fill="url(#grid)" opacity="0.15"/>
+
+  <!-- Title -->
+  <text x="420" y="38" text-anchor="middle"
+        font-family="'JetBrains Mono','Fira Code','SF Mono',Monaco,Menlo,'Courier New',monospace"
+        font-size="34" font-weight="700" fill="#e6edf3">kitty-split-drop</text>
+
+  <!-- Tagline -->
+  <text x="420" y="62" text-anchor="middle"
+        font-family="'JetBrains Mono','Fira Code','SF Mono',Monaco,Menlo,'Courier New',monospace"
+        font-size="14" fill="#8b949e">Drag folders &#x2192; Split panes in Kitty terminal</text>
+
+  <!-- Terminal Window -->
+  <g filter="url(#shadow)">
+    <!-- Frame -->
+    <rect x="30" y="82" width="780" height="256" rx="10" fill="#161b22" stroke="#30363d"/>
+
+    <!-- Title bar -->
+    <rect x="30" y="82" width="780" height="30" rx="10" fill="#21262d"/>
+    <rect x="30" y="102" width="780" height="10" fill="#21262d"/>
+
+    <!-- Traffic lights -->
+    <circle cx="52" cy="97" r="5.5" fill="#f85149"/>
+    <circle cx="70" cy="97" r="5.5" fill="#d29922"/>
+    <circle cx="88" cy="97" r="5.5" fill="#3fb950"/>
+
+    <!-- Tab text -->
+    <text x="420" y="101" text-anchor="middle"
+          font-family="'JetBrains Mono','Fira Code','SF Mono',Monaco,Menlo,'Courier New',monospace"
+          font-size="12" fill="#8b949e">kitty &#x2014; zsh</text>
+
+    <!-- Vertical divider -->
+    <line x1="420" y1="112" x2="420" y2="338" stroke="#30363d" stroke-width="2"/>
+
+    <!-- ═══ LEFT PANE ═══ -->
+    <text font-family="'JetBrains Mono','Fira Code','SF Mono',Monaco,Menlo,'Courier New',monospace" font-size="13">
+      <tspan x="46" y="138" fill="#58a6ff">~</tspan>
+      <tspan fill="#6e7681"> $ </tspan>
+      <tspan fill="#e6edf3">ls projects/</tspan>
+    </text>
+    <text x="46" y="158"
+          font-family="'JetBrains Mono','Fira Code','SF Mono',Monaco,Menlo,'Courier New',monospace"
+          font-size="13" fill="#3fb950">my-app/  server/  docs/</text>
+    <text font-family="'JetBrains Mono','Fira Code','SF Mono',Monaco,Menlo,'Courier New',monospace" font-size="13">
+      <tspan x="46" y="186" fill="#58a6ff">~</tspan>
+      <tspan fill="#6e7681"> $ </tspan>
+      <tspan fill="#e6edf3">&#x2588;</tspan>
+    </text>
+
+    <!-- Drag visual: folder + dashed arrow -->
+    <g opacity="0.65">
+      <!-- Folder icon -->
+      <rect x="140" y="232" width="50" height="36" rx="3" fill="#d29922" opacity="0.85"/>
+      <rect x="140" y="226" width="24" height="10" rx="2" fill="#d29922" opacity="0.85"/>
+      <!-- Dashed arrow -->
+      <line x1="200" y1="250" x2="407" y2="250" stroke="#58a6ff" stroke-width="1.5" stroke-dasharray="8,5"/>
+      <polygon points="407,246 417,250 407,254" fill="#58a6ff"/>
+      <!-- Label -->
+      <text x="308" y="240" text-anchor="middle"
+            font-family="'JetBrains Mono','Fira Code','SF Mono',Monaco,Menlo,'Courier New',monospace"
+            font-size="10" fill="#58a6ff">drop to split</text>
+    </g>
+
+    <!-- ═══ RIGHT PANE (new split) ═══ -->
+    <!-- NEW badge -->
+    <rect x="432" y="118" width="40" height="17" rx="4" fill="#1f6feb"/>
+    <text x="452" y="130" text-anchor="middle"
+          font-family="'JetBrains Mono','Fira Code','SF Mono',Monaco,Menlo,'Courier New',monospace"
+          font-size="10" font-weight="700" fill="#ffffff">NEW</text>
+
+    <text font-family="'JetBrains Mono','Fira Code','SF Mono',Monaco,Menlo,'Courier New',monospace" font-size="13">
+      <tspan x="436" y="158" fill="#d29922">~/projects/my-app</tspan>
+      <tspan fill="#6e7681"> $ </tspan>
+      <tspan fill="#e6edf3">&#x2588;</tspan>
+    </text>
+
+    <!-- Subtle indicator -->
+    <text x="615" y="322" text-anchor="middle"
+          font-family="'JetBrains Mono','Fira Code','SF Mono',Monaco,Menlo,'Courier New',monospace"
+          font-size="11" fill="#3fb950" opacity="0.4">&#x25B8; vertical split</text>
+  </g>
+</svg>
